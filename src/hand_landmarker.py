@@ -107,3 +107,84 @@ def draw_hand_landmarks(frame: np.ndarray, hands: list[HandLandmarks], mirror_wi
             y0 = int(hand.landmarks[0][1] * height)
             label = f"{hand.handedness} ({hand.score:.2f})"
             cv2.putText(frame, label, (x0, y0 - 15), cv2.FONT_HERSHEY_SIMPLEX, 0.6, (255, 0, 255), 2, cv2.LINE_AA)
+
+HAND_BOX_COLOR = (0, 165, 255)
+
+
+def hand_bounding_box(
+    hand: HandLandmarks,
+    width: int,
+    height: int,
+    mirror_width: int | None = None,
+    padding_ratio: float = 0.18,
+) -> tuple[int, int, int, int]:
+    x_values: list[float] = []
+    y_values: list[float] = []
+
+    for landmark in hand.landmarks:
+        x = landmark[0] * width
+
+        if mirror_width is not None:
+            x = mirror_width - x
+
+        y = landmark[1] * height
+
+        x_values.append(x)
+        y_values.append(y)
+
+    min_x = min(x_values)
+    max_x = max(x_values)
+    min_y = min(y_values)
+    max_y = max(y_values)
+
+    box_width = max_x - min_x
+    box_height = max_y - min_y
+
+    padding_x = box_width * padding_ratio
+    padding_y = box_height * padding_ratio
+
+    x1 = int(max(0, min(min_x - padding_x, width - 1)))
+    y1 = int(max(0, min(min_y - padding_y, height - 1)))
+    x2 = int(max(0, min(max_x + padding_x, width - 1)))
+    y2 = int(max(0, min(max_y + padding_y, height - 1)))
+
+    return x1, y1, x2, y2
+
+
+def draw_hand_box(
+    frame: np.ndarray,
+    hand: HandLandmarks,
+    mirror_width: int | None = None,
+    label: str | None = None,
+    color: tuple[int, int, int] = HAND_BOX_COLOR,
+    thickness: int = 2,
+) -> None:
+    height, width = frame.shape[:2]
+
+    x1, y1, x2, y2 = hand_bounding_box(
+        hand,
+        width,
+        height,
+        mirror_width=mirror_width,
+    )
+
+    cv2.rectangle(frame, (x1, y1), (x2, y2), color, thickness)
+
+    if label is None:
+        return
+
+    label_y = y1 - 12
+
+    if label_y < 25:
+        label_y = y1 + 30
+
+    cv2.putText(
+        frame,
+        label,
+        (x1, label_y),
+        cv2.FONT_HERSHEY_SIMPLEX,
+        0.9,
+        color,
+        2,
+        cv2.LINE_AA,
+    )

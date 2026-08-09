@@ -104,6 +104,15 @@ class FingerCountProcessor:
         self._count_histories.clear()
         self._thumb_states.clear()
 
+    def count(
+        self,
+        hand_index: int,
+        hand: HandLandmarks,
+        width: int,
+        height: int,
+    ) -> int:
+        return self._stable_count(hand_index, hand, width, height)
+
     def draw(
         self,
         frame: np.ndarray,

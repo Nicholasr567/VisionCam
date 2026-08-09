@@ -1,0 +1,60 @@
+# Ambiente virtuale
+.venv/
+venv/
+env/
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Jupyter
+.ipynb_checkpoints/
+*.ipynb_checkpoints
+
+# Dataset e modelli pesanti (non committare mai!)
+data/
+models/*.tflite
+models/*.h5
+models/*.pth
+*.onnx
+
+# Cache e log
+.cache/
+*.log
+wandb/
+
+# Variabili d'ambiente
+.env
+.env.local
+
+# Python version pin
+.python-version

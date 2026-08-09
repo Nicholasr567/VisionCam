@@ -57,13 +57,19 @@ class FaceDetector:
         self._detector.close()
 
 
-def draw_face_boxes(frame: np.ndarray, boxes: list[FaceBox]) -> None:
+def draw_face_boxes(frame: np.ndarray, boxes: list[FaceBox], mirror_width: int | None = None) -> None:
     height, width = frame.shape[:2]
 
     for box in boxes:
-        x1 = max(0, min(box.x, width - 1))
+        box_x = box.x
+
+        # Se stiamo disegnando su un'immagine specchiata, invertiamo la coordinata X
+        if mirror_width is not None:
+            box_x = mirror_width - (box.x + box.width)
+
+        x1 = max(0, min(box_x, width - 1))
         y1 = max(0, min(box.y, height - 1))
-        x2 = max(0, min(box.x + box.width, width - 1))
+        x2 = max(0, min(box_x + box.width, width - 1))
         y2 = max(0, min(box.y + box.height, height - 1))
 
         if x2 <= x1 or y2 <= y1:

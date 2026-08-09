@@ -58,3 +58,4 @@ wandb/
 
 # Python version pin
 .python-version
+models/*.task
